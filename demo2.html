@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DOM Relationships Diagram (GoJS)</title>
+  <script src="https://unpkg.com/gojs/release/go-debug.js"></script>
+  <style>
+    body { font-family: monospace; }
+    #diagramDiv { width: 800px; height: 500px; border: 1px solid #ccc; margin: 40px auto; }
+  </style>
+</head>
+<body>
+  <h2>DOM Relationships Diagram (GoJS)</h2>
+  <div id="diagramDiv"></div>
+
+  <script>
+    const $ = go.GraphObject.make;
+    const diagram = $(go.Diagram, "diagramDiv", { initialContentAlignment: go.Spot.Center });
+
+    diagram.nodeTemplate = $(
+      go.Node, "Auto",
+      $(go.Shape, "RoundedRectangle", { fill: "#e3f2fd", strokeWidth: 2 }),
+      $(go.TextBlock, { margin: 8, font: "12px Courier New" }, new go.Binding("text", "key"))
+    );
+
+    diagram.model = new go.GraphLinksModel(
+      [
+        { key: "body" },
+        { key: "h1\nMy home page" },
+        { key: "p\nHello, I am Marijn..." },
+        { key: "p\nI also wrote a book!..." }
+      ],
+      [
+        { from: "body", to: "h1\nMy home page", text: "childNodes[0]" },
+        { from: "body", to: "p\nHello, I am Marijn...", text: "childNodes[1]" },
+        { from: "body", to: "p\nI also wrote a book!...", text: "childNodes[2]" },
+        { from: "h1\nMy home page", to: "p\nHello, I am Marijn...", text: "nextSibling" },
+        { from: "p\nHello, I am Marijn...", to: "p\nI also wrote a book!...", text: "nextSibling" },
+        { from: "p\nI also wrote a book!...", to: "body", text: "parentNode" }
+      ]
+    );
+
+    diagram.linkTemplate = $(
+      go.Link,
+      $(go.Shape),
+      $(go.Shape, { toArrow: "Standard" }),
+      $(go.TextBlock, { segmentOffset: new go.Point(0, -10), font: "12px Courier New" }, new go.Binding("text", "text"))
+    );
+  </script>
+
+  
+</body>
+</html>
